@@ -68,7 +68,9 @@ The source database is `walmart_db` in Neon PostgreSQL, with six retail entities
 A Neon project was provisioned on the `main` branch, followed by creation of `walmart_db` and the `raw` schema. The local Python environment was managed with UV and a PostgreSQL connection test confirmed that the intended database was reachable. Connection strings and credentials remain outside the pipeline repository. Neon acts as the operational source, rather than as the analytical warehouse.
 
 **Screenshot 01 — Neon database and branch setup**
-<!-- ![Neon setup](docs/images/01-neon-setup.png) -->
+<img width="1280" height="800" alt="NEON1" src="https://github.com/user-attachments/assets/a418ca8c-63c7-4873-97bd-cc6e663ded4a" />
+<img width="1280" height="800" alt="NEON@" src="https://github.com/user-attachments/assets/6381b81e-c5d1-4474-b915-4bbed0b04bcc" />
+
 
 The agent-assisted workflow involved creating the database/schema, defining the tables, loading source CSVs and checking row counts. Example reconstructed prompts (not verbatim historical prompts):
 
@@ -79,7 +81,10 @@ Validate row counts and inspect primary and foreign key relationships.
 ```
 
 **Screenshot 02 — Copilot / Neon agentic database prompts**
-<!-- ![Agentic database](docs/images/02-agentic-db.png) -->
+<img width="1280" height="800" alt="NEON3" src="https://github.com/user-attachments/assets/9f456a46-09b4-4563-b0ff-7e856d323016" />
+<img width="1280" height="800" alt="NEON3" src="https://github.com/user-attachments/assets/9f456a46-09b4-4563-b0ff-7e856d323016" />
+
+
 
 ### Verify the initial load
 
@@ -92,7 +97,8 @@ SELECT COUNT(*) FROM raw.order_items;
 ```
 
 **Screenshot 03 — Source tables and initial data**
-<!-- ![Source tables](docs/images/03-source-tables.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/d2c54756-17be-461c-bf87-6dd9b8bf6009" />
+
 
 ## 2. Databricks and Bronze ingestion
 
@@ -115,10 +121,11 @@ The initial observed Bronze counts were:
 Unity Catalog provides the `walmart` catalog and the PostgreSQL connection `walmart_conn`. The ingestion job separates source extraction from dbt transformations: Bronze retains the ingested entities, while downstream models apply analytical logic. The job must complete successfully rather than run indefinitely for the Airflow dependency chain to proceed. The exact CDC capture mechanism (log-based or query-based) was not independently established; a controlled source-change test was deferred.
 
 **Screenshot 04 — Databricks connection and ingestion configuration**
-<!-- ![Databricks setup](docs/images/04-databricks-setup.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/9b802c67-28fa-4d61-bf0e-e18a3b815595" />
 
 **Screenshot 05 — Bronze tables and ingestion results**
-<!-- ![Bronze](docs/images/05-bronze.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/1386996b-3e86-4deb-84c3-5a36520868e6" />
+
 
 ## 3. dbt project configuration
 
@@ -138,7 +145,9 @@ uv run dbt ls --profiles-dir .
 The Gold fact and snapshot configurations use `file_format: delta`, `location_root: s3://<your-bucket>/gold` and `include_full_name_in_path: false`. The latter keeps the table paths directly beneath the Gold prefix. Bronze and Silver remain in Databricks-managed storage.
 
 **Screenshot 06 — dbt project structure and configuration**
-<!-- ![dbt setup](docs/images/06-dbt-setup.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/3fc12c28-fbb6-421c-b2e9-54dccd6b258b" />
+
+
 
 ### Silver Technical (`silver_t`)
 
@@ -152,7 +161,8 @@ uv run dbt test --select path:models/silver_t --profiles-dir .
 ```
 
 **Screenshot 07 — Silver Technical models**
-<!-- ![Silver technical](docs/images/07-silver-technical.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/2e9b39d8-8e11-472b-a81e-111077abab79" />
+
 
 ### Silver Business (`silver_b`)
 
@@ -166,7 +176,8 @@ uv run dbt test --select path:models/silver_b test_obt --profiles-dir .
 ```
 
 **Screenshot 08 — OBT SQL and Silver Business results**
-<!-- ![Silver business](docs/images/08-silver-business.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/a2a809a4-6bdc-4c06-b8b9-7a36f3fe86a3" />
+
 
 ### Gold (`gold`)
 
@@ -191,7 +202,7 @@ uv run dbt build --select fact_orders --profiles-dir .
 ```
 
 **Screenshot 09 — Gold fact, dimensions and SCD Type 2 metadata**
-<!-- ![Gold models](docs/images/09-gold-models.png) -->
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/7e7648d4-aa35-42cf-9faf-4279e457481f" />
 
 ## 4. Airflow orchestration
 
@@ -209,7 +220,10 @@ The custom Airflow image installs compatible dbt and Databricks dependencies. Th
 The worker receives its Databricks token through environment configuration. The SDK task triggers the configured job, polls every five seconds and raises an error on unsuccessful completion or a 30-minute timeout. Standalone API test scripts are kept outside the DAG directory to avoid accidental execution during parsing.
 
 **Screenshot 10 — Docker Compose and Airflow services**
-<!-- ![Docker Airflow](docs/images/10-docker-airflow.png) -->
+<img width="1280" height="800" alt="Docker2" src="https://github.com/user-attachments/assets/ce028dd3-aba5-4f0b-8e99-a4fc5419b346" />
+<img width="1280" height="800" alt="DAG2" src="https://github.com/user-attachments/assets/44efc260-d523-46d8-ae60-129067836bdb" />
+
+
 
 ```mermaid
 flowchart TD
@@ -221,7 +235,8 @@ flowchart TD
 ```
 
 **Screenshot 11 — Airflow DAG graph**
-<!-- ![DAG graph](docs/images/11-airflow-dag.png) -->
+<img width="1280" height="800" alt="DAG3" src="https://github.com/user-attachments/assets/22f45e0d-1698-4285-ae5e-317e3e2b6372" />
+
 
 The DAG uses `schedule=None`, `catchup=False` and `max_active_runs=1`. It is manually triggered to control cloud costs; once started, all stages execute automatically without manual data transfers. Local Docker services must be running to execute the DAG.
 
@@ -258,12 +273,6 @@ SELECT COUNT(*) AS total_rows,
 FROM walmart.gold.fact_orders;
 ```
 
-**Screenshot 12 — All 16 dbt tests passing**
-<!-- ![dbt tests](docs/images/12-dbt-tests.png) -->
-
-**Screenshot 13 — All 11 Airflow tasks successful and reconciliation evidence**
-<!-- ![Pipeline success](docs/images/13-pipeline-success.png) -->
-
 ## 6. AWS S3 and IAM integration
 
 A Unity Catalog external location was configured with an AWS IAM role and scoped permissions to the project bucket. Five Gold tables were migrated from managed storage to external Delta tables. Managed backups were retained during migration. Subsequent dbt runs write directly to the external S3 locations; no manual export is required.
@@ -281,7 +290,15 @@ DESCRIBE EXTERNAL LOCATION walmart_s3_storage;
 ```
 
 **Screenshot 14 — IAM role, Unity Catalog external location and permissions**
-<!-- ![IAM integration](docs/images/14-aws-iam.png) -->
+<img width="1280" height="800" alt="S3 Bucket" src="https://github.com/user-attachments/assets/8ff608de-72c4-4511-a721-678f2d7af913" />
+<img width="1280" height="800" alt="IAM" src="https://github.com/user-attachments/assets/a8bd396d-3964-406a-855c-937f727e10d5" />
+<img width="1280" height="800" alt="IAM2" src="https://github.com/user-attachments/assets/d1591c32-a0c6-4744-ace7-5ec74fa5d1d8" />
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/33be825a-93f6-4c0a-b18f-f3d4e0bce06c" />
+<img width="1440" height="900" alt="PL4" src="https://github.com/user-attachments/assets/c131ec28-79ad-46bf-adae-71fd56dde0eb" />
+<img width="1440" height="900" alt="PL3" src="https://github.com/user-attachments/assets/1220ee42-27a8-4457-947b-3aa7304f7e90" />
+
+
+
 
 ### Migration and ongoing writes
 
@@ -308,7 +325,7 @@ s3://<your-bucket>/gold/
 Each Delta table has its own transaction log and data files. Fact table replacement and a customer snapshot MERGE were observed in Delta history after migration; the customer MERGE was a no-op, not proof of a changed source record. External locations were verified for all five tables. The corrected fact table was independently confirmed at its S3 path using `DESCRIBE DETAIL`.
 
 **Screenshot 15 — S3 Gold folders and Databricks external table details**
-<!-- ![Gold S3](docs/images/15-gold-s3.png) -->
+<img width="1280" height="800" alt="S3 Bucket" src="https://github.com/user-attachments/assets/6909efa2-e241-4d6c-a2db-58e1302b733c" />
 
 ## 7. GitHub Actions continuous integration
 
@@ -319,6 +336,9 @@ The first workflow run succeeded in 25 seconds (commit `82018c4`). CI does not c
 <!-- Optional additional evidence: ![GitHub Actions success](docs/images/16-github-actions.png) -->
 
 [View GitHub Actions runs](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions)
+
+<img width="1280" height="800" alt="Action1" src="https://github.com/user-attachments/assets/f99f950b-8534-47b5-9d8e-d41ec5e8bfdb" />
+
 
 ## Repository structure
 
