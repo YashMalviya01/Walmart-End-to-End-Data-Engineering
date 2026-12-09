@@ -63,6 +63,10 @@ flowchart TD
 
 The source database is `walmart_db` in Neon PostgreSQL, with six retail entities in the `raw` schema: customers, employees, products, stores, orders and order_items. Initial CSV loading was a one-time setup operation assisted by GitHub Copilot and the Neon integration. The source setup lives separately from this pipeline repository.
 
+### Database provisioning and connectivity
+
+A Neon project was provisioned on the `main` branch, followed by creation of `walmart_db` and the `raw` schema. The local Python environment was managed with UV and a PostgreSQL connection test confirmed that the intended database was reachable. Connection strings and credentials remain outside the pipeline repository. Neon acts as the operational source, rather than as the analytical warehouse.
+
 **Screenshot 01 — Neon database and branch setup**
 <!-- ![Neon setup](docs/images/01-neon-setup.png) -->
 
@@ -76,6 +80,16 @@ Validate row counts and inspect primary and foreign key relationships.
 
 **Screenshot 02 — Copilot / Neon agentic database prompts**
 <!-- ![Agentic database](docs/images/02-agentic-db.png) -->
+
+### Verify the initial load
+
+Agent-generated DDL and imports should be reviewed for identifier preservation, appropriate types, missing values and relationship integrity. The following queries can be run in the separate Neon environment to inspect the source; the observed counts reported below are Bronze counts, not independently verified Neon counts.
+
+```sql
+SELECT table_name FROM information_schema.tables WHERE table_schema = 'raw';
+SELECT COUNT(*) FROM raw.orders;
+SELECT COUNT(*) FROM raw.order_items;
+```
 
 **Screenshot 03 — Source tables and initial data**
 <!-- ![Source tables](docs/images/03-source-tables.png) -->
@@ -96,6 +110,10 @@ The initial observed Bronze counts were:
 | order_items | 30,021 |
 | Total | 42,796 |
 
+### Connection and ingestion design
+
+Unity Catalog provides the `walmart` catalog and the PostgreSQL connection `walmart_conn`. The ingestion job separates source extraction from dbt transformations: Bronze retains the ingested entities, while downstream models apply analytical logic. The job must complete successfully rather than run indefinitely for the Airflow dependency chain to proceed. The exact CDC capture mechanism (log-based or query-based) was not independently established; a controlled source-change test was deferred.
+
 **Screenshot 04 — Databricks connection and ingestion configuration**
 <!-- ![Databricks setup](docs/images/04-databricks-setup.png) -->
 
@@ -106,6 +124,19 @@ The initial observed Bronze counts were:
 
 The dbt project separates technical transformations, business transformations, ephemeral models and snapshots. Jinja `ref()` calls establish dependencies; the Databricks adapter materializes tables in their configured schemas. Gold facts and snapshots use Delta format and an S3 location root.
 
+### Project configuration and dependency management
+
+Bronze entities are declared as dbt sources and referenced through `source()`. Downstream dependencies use `ref()`, allowing dbt to resolve execution order and inline ephemeral SQL. The project uses dbt-utils for additional validation. A local profile supplies warehouse connectivity and must not be committed.
+
+```bash
+cd walmart_project
+uv run dbt deps --profiles-dir .
+uv run dbt debug --profiles-dir .
+uv run dbt ls --profiles-dir .
+```
+
+The Gold fact and snapshot configurations use `file_format: delta`, `location_root: s3://<your-bucket>/gold` and `include_full_name_in_path: false`. The latter keeps the table paths directly beneath the Gold prefix. Bronze and Silver remain in Databricks-managed storage.
+
 **Screenshot 06 — dbt project structure and configuration**
 <!-- ![dbt setup](docs/images/06-dbt-setup.png) -->
 
@@ -113,12 +144,26 @@ The dbt project separates technical transformations, business transformations, e
 
 Six models prepare source entities for downstream use: `customers_t`, `employees_t`, `products_t`, `stores_t`, `orders_t` and `order_items_t`. They preserve business identifiers and source timestamps and expose processing timestamps. Technical tests include identifier uniqueness, non-null checks and a product-price range check.
 
+Each technical model is materialized as a table, giving downstream SQL a stable entity-level interface. Processing timestamps provide operational context without replacing source update timestamps used for historical change detection.
+
+```bash
+uv run dbt run --select path:models/silver_t --profiles-dir .
+uv run dbt test --select path:models/silver_t --profiles-dir .
+```
+
 **Screenshot 07 — Silver Technical models**
 <!-- ![Silver technical](docs/images/07-silver-technical.png) -->
 
 ### Silver Business (`silver_b`)
 
 The `obt_b` model uses a Jinja-driven configuration to join orders, customers, order items, products and stores. The intended sales grain is one row per order item. Employee records are deliberately excluded from the sales join because orders have no employee identifier.
+
+The configuration-driven model defines each relation, alias, selected columns and join condition in a Jinja list. A loop generates the SELECT and LEFT JOIN clauses. Orders join to customers and order items; order items join to products; orders join to stores. This keeps entity-specific timestamps and business attributes accessible in a single relation without assigning sales to unrelated employees.
+
+```bash
+uv run dbt run --select obt_b --profiles-dir .
+uv run dbt test --select path:models/silver_b test_obt --profiles-dir .
+```
 
 **Screenshot 08 — OBT SQL and Silver Business results**
 <!-- ![Silver business](docs/images/08-silver-business.png) -->
@@ -135,12 +180,33 @@ The `obt_b` model uses a Jinja-driven configuration to join orders, customers, o
 
 The four dimensions use dbt timestamp-strategy snapshots and maintain `dbt_scd_id`, `dbt_updated_at`, `dbt_valid_from` and `dbt_valid_to`. Current records use a configured far-future validity end date. Employee sales attribution is not supported by the source data. For revenue at item grain, aggregate `line_amount`, not the repeated order-level `total_amount`. Historical dimension joins should use appropriate validity intervals to avoid fan-out.
 
+### Historical modeling and fact grain
+
+The timestamp snapshot strategy compares the source update timestamp for each business key. On a detected change, dbt closes the prior version and inserts a new current version. This is the configured behavior; a controlled update test has not been performed. The customer, product and store dimensions are derived from the OBT and therefore may omit entities without transactions. The employee dimension is sourced directly from its technical model. Five ephemeral models are configured as reusable SQL rather than physical outputs; older physical artifacts may still exist and should be reviewed before cleanup.
+
+```bash
+uv run dbt compile --select config.materialized:ephemeral --profiles-dir .
+uv run dbt snapshot --profiles-dir .
+uv run dbt build --select fact_orders --profiles-dir .
+```
+
 **Screenshot 09 — Gold fact, dimensions and SCD Type 2 metadata**
 <!-- ![Gold models](docs/images/09-gold-models.png) -->
 
 ## 4. Airflow orchestration
 
 Airflow runs locally through Docker Compose with a custom image containing dbt and the Databricks adapter. The DAG triggers the Databricks job, polls its status, and stops downstream execution if ingestion fails or times out.
+
+### Container configuration
+
+The custom Airflow image installs compatible dbt and Databricks dependencies. The DAG and sibling dbt project are bind-mounted so the worker executes the same project code developed locally. Relevant Compose volume mappings are:
+
+```yaml
+- ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+- ${AIRFLOW_PROJ_DIR:-.}/../walmart_project:/opt/airflow/walmart_project
+```
+
+The worker receives its Databricks token through environment configuration. The SDK task triggers the configured job, polls every five seconds and raises an error on unsuccessful completion or a 30-minute timeout. Standalone API test scripts are kept outside the DAG directory to avoid accidental execution during parsing.
 
 **Screenshot 10 — Docker Compose and Airflow services**
 <!-- ![Docker Airflow](docs/images/10-docker-airflow.png) -->
@@ -175,6 +241,23 @@ The final reconciliation returned 30,021 rows in Bronze order items, Silver Tech
 
 The 16 dbt tests include technical checks, business non-null checks, a custom OBT test and six Gold fact checks. The Gold uniqueness test guards against recurring join multiplication.
 
+### Validation design
+
+| Test group | Count | Purpose |
+|---|---:|---|
+| Silver Technical | 5 | Identifier uniqueness, non-null keys and product price range |
+| Silver Business | 5 | Four key checks and custom OBT null-key test |
+| Gold fact | 6 | Unique order-item ID and five non-null key checks |
+
+The custom OBT test was corrected to use valid `{{ ref('obt_b') }}` syntax and remove the obsolete employee reference. A dbt singular test returns failing rows; an empty result passes. The Gold uniqueness check specifically prevents the original cardinality defect from passing silently.
+
+```sql
+SELECT COUNT(*) AS total_rows,
+       COUNT(DISTINCT order_item_id) AS unique_order_items,
+       COUNT(*) - COUNT(DISTINCT order_item_id) AS duplicate_rows
+FROM walmart.gold.fact_orders;
+```
+
 **Screenshot 12 — All 16 dbt tests passing**
 <!-- ![dbt tests](docs/images/12-dbt-tests.png) -->
 
@@ -187,8 +270,42 @@ A Unity Catalog external location was configured with an AWS IAM role and scoped
 
 The migration was checked using row counts and `EXCEPT ALL` comparisons before promotion. Existing snapshot rows and metadata were retained, but the original managed Delta transaction history was not copied by CTAS.
 
+### Storage authorization
+
+The external location `walmart_s3_storage` was provisioned for a bucket in `ap-southeast-2` (Sydney). Databricks automatic AWS setup created an IAM role, scoped policy and permissions boundary. The `DatabricksExternalBucket` role tag identifies the authorized bucket. Role assumption avoids embedding AWS access keys in transformation code. Keep the permissions boundary and restrict access to the intended bucket.
+
+```sql
+SHOW STORAGE CREDENTIALS;
+SHOW EXTERNAL LOCATIONS;
+DESCRIBE EXTERNAL LOCATION walmart_s3_storage;
+```
+
 **Screenshot 14 — IAM role, Unity Catalog external location and permissions**
 <!-- ![IAM integration](docs/images/14-aws-iam.png) -->
+
+### Migration and ongoing writes
+
+A test external Delta table first established read/write connectivity. Existing production tables were then copied to distinct external paths using CTAS, compared with their managed originals, and promoted to the production names while retaining managed backups. Example migration pattern (illustrative, not a command to rerun against the completed migration):
+
+```sql
+CREATE TABLE walmart.gold.dim_customers_s3
+USING DELTA
+LOCATION 's3://<your-bucket>/gold/dim_customers/'
+AS SELECT * FROM walmart.gold.dim_customers;
+```
+
+```text
+s3://<your-bucket>/gold/
+├── dim_customers/
+├── dim_employees/
+├── dim_products/
+├── dim_stores/
+└── fact_orders/
+    ├── _delta_log/
+    └── *.parquet
+```
+
+Each Delta table has its own transaction log and data files. Fact table replacement and a customer snapshot MERGE were observed in Delta history after migration; the customer MERGE was a no-op, not proof of a changed source record. External locations were verified for all five tables. The corrected fact table was independently confirmed at its S3 path using `DESCRIBE DETAIL`.
 
 **Screenshot 15 — S3 Gold folders and Databricks external table details**
 <!-- ![Gold S3](docs/images/15-gold-s3.png) -->
@@ -293,6 +410,43 @@ Monitor the run at `http://localhost:8080`. Do not trigger a second run while in
 ## Validation scope and limitations
 
 The pipeline has completed an end-to-end Airflow run with 11 successful tasks, all 16 dbt tests passed in a local execution, and the first GitHub Actions workflow passed. Bronze-to-Gold order-item counts reconcile with zero duplicate Gold identifiers. A controlled new-source-record CDC test and an explicit SCD Type 2 update/history test were deferred. Full record-level reconciliation, production deployment, monitoring/alerting and unattended scheduling are not claimed. Tableau is intentionally reserved for a separate project.
+
+## Troubleshooting
+
+| Issue | Resolution |
+|---|---|
+| DAG displays old code | Save the local file, verify the bind mount and inspect DAG processor logs |
+| dbt project not found | Verify the sibling project mount and task working directory |
+| Databricks authentication error | Pass the token into Compose and recreate containers |
+| Job skipped due to concurrency | Wait for the active job before triggering another run |
+| Ephemeral models materialized as tables | Verify the folder name and dbt materialization configuration |
+| Fact row multiplication | Check join cardinality and enforce order-item uniqueness |
+| Singular test syntax error | Use double-brace Jinja references and remove obsolete columns |
+| S3 write validation failure | Review external location, IAM role, permissions boundary and read-only settings |
+
+## Screenshot index
+
+Save images under `docs/images/` and uncomment the corresponding Markdown image links once the files exist. Redact credentials and personal information.
+
+| # | Filename | Evidence |
+|---:|---|---|
+| 01 | `01-neon-setup.png` | Neon database and branch setup |
+| 02 | `02-agentic-db.png` | Copilot / Neon agentic database prompts |
+| 03 | `03-source-tables.png` | Source tables and initial data |
+| 04 | `04-databricks-setup.png` | Databricks connection and ingestion configuration |
+| 05 | `05-bronze.png` | Bronze tables and ingestion results |
+| 06 | `06-dbt-setup.png` | dbt project structure and configuration |
+| 07 | `07-silver-technical.png` | Silver Technical models |
+| 08 | `08-silver-business.png` | OBT SQL and Silver Business results |
+| 09 | `09-gold-models.png` | Gold fact, dimensions and SCD Type 2 metadata |
+| 10 | `10-docker-airflow.png` | Docker Compose and Airflow services |
+| 11 | `11-airflow-dag.png` | Airflow DAG graph |
+| 12 | `12-dbt-tests.png` | All 16 dbt tests passing |
+| 13 | `13-pipeline-success.png` | All 11 Airflow tasks successful and reconciliation evidence |
+| 14 | `14-aws-iam.png` | IAM role, Unity Catalog external location and permissions |
+| 15 | `15-gold-s3.png` | S3 Gold folders and Databricks external table details |
+
+Optional CI evidence: `16-github-actions.png`.
 
 ## Author
 
