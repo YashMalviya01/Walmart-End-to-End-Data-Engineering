@@ -1,0 +1,214 @@
+
+name: Walmart Live Data Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: walmart-live-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Execute Walmart Data Pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+      DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
+      DATABRICKS_JOB_ID: ${{ secrets.DATABRICKS_JOB_ID }}
+
+    defaults:
+      run:
+        working-directory: walmart_project
+
+    steps:
+
+      # Environment Setup
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install UV
+        uses: astral-sh/setup-uv@v6
+
+      - name: Setup Python
+        run: uv python install 3.14
+
+      - name: Install Project Dependencies
+        run: uv sync --locked
+
+      - name: Create dbt Profile
+        run: |
+          cat > profiles.yml <<'PROFILE'
+          walmart_project:
+            target: dev
+            outputs:
+              dev:
+                type: databricks
+                catalog: walmart
+                schema: dbt_schema
+                host: "{{ env_var('DBT_DATABRICKS_HOST') }}"
+                http_path: "{{ env_var('DATABRICKS_HTTP_PATH') }}"
+                token: "{{ env_var('DATABRICKS_TOKEN') }}"
+                threads: 1
+          PROFILE
+
+          HOST="${DATABRICKS_HOST#https://}"
+          HOST="${HOST%/}"
+          echo "DBT_DATABRICKS_HOST=$HOST" >> "$GITHUB_ENV"
+
+      - name: Install dbt Packages
+        run: uv run dbt deps --profiles-dir .
+
+      - name: Validate Databricks Connection
+        run: uv run dbt debug --profiles-dir .
+
+      # Task 1 - Bronze Ingestion
+
+      - name: 01 - Ingest CDC Data
+        run: |
+          uv run python - <<'PYTHON'
+          import os
+          import time
+
+          from databricks.sdk import WorkspaceClient
+          from databricks.sdk.service.jobs import (
+              RunLifeCycleState,
+              RunResultState
+          )
+
+          ws = WorkspaceClient(
+              host=os.environ["DATABRICKS_HOST"],
+              token=os.environ["DATABRICKS_TOKEN"],
+              auth_type="pat"
+          )
+
+          ws.current_user.me()
+          print("Authentication successful")
+
+          job = ws.jobs.run_now(
+              job_id=int(os.environ["DATABRICKS_JOB_ID"])
+          )
+
+          print(f"Job triggered. Run ID: {job.run_id}")
+
+          start = time.monotonic()
+          timeout = 1800
+
+          while True:
+              run = ws.jobs.get_run(run_id=job.run_id)
+              state = run.state.life_cycle_state
+
+              print(f"Current status: {state}", flush=True)
+
+              if state in [
+                  RunLifeCycleState.TERMINATED,
+                  RunLifeCycleState.SKIPPED,
+                  RunLifeCycleState.INTERNAL_ERROR
+              ]:
+                  if run.state.result_state == RunResultState.SUCCESS:
+                      print("Bronze ingestion successful")
+                      break
+
+                  raise RuntimeError(
+                      f"Databricks job failed: {run.state.result_state}"
+                  )
+
+              if time.monotonic() - start >= timeout:
+                  ws.jobs.cancel_run(run_id=job.run_id)
+                  raise TimeoutError("Ingestion exceeded 30 minutes")
+
+              time.sleep(5)
+          PYTHON
+
+      # Task 2 - Clean Target
+
+      - name: 02 - Clean Target
+        run: rm -rf target
+
+      # Task 3 - Source Freshness
+
+      - name: 03 - Source Freshness
+        run: uv run dbt source freshness --profiles-dir .
+
+      # Task 4 - Silver Technical
+
+      - name: 04 - Silver Technical Layer
+        run: |
+          uv run dbt run \
+            --select path:models/silver_t \
+            --profiles-dir .
+
+      # Task 5 - Silver Technical Tests
+
+      - name: 05 - Silver Technical Tests
+        run: |
+          uv run dbt test \
+            --select path:models/silver_t \
+            --profiles-dir .
+
+      # Task 6 - Silver Business
+
+      - name: 06 - Silver Business Layer
+        run: |
+          uv run dbt run \
+            --select path:models/silver_b \
+            --profiles-dir .
+
+      # Task 7 - Silver Business Tests
+
+      - name: 07 - Silver Business Tests
+        run: |
+          uv run dbt test \
+            --select path:models/silver_b test_obt \
+            --profiles-dir .
+
+      # Task 8 - Gold Ephemeral
+
+      - name: 08 - Gold Ephemeral Models
+        run: |
+          uv run dbt compile \
+            --select config.materialized:ephemeral \
+            --profiles-dir .
+
+      # Task 9 - SCD Type 2 Dimensions
+
+      - name: 09 - Gold Dimensions SCD Type 2
+        run: uv run dbt snapshot --profiles-dir .
+
+      # Task 10 - Gold Fact Tables
+
+      - name: 10 - Gold Fact Tables
+        run: |
+          uv run dbt run \
+            --select path:models/gold \
+            --exclude config.materialized:ephemeral \
+            --profiles-dir .
+
+      # Task 11 - Gold Tests
+
+      - name: 11 - Gold Data Quality Tests
+        run: |
+          uv run dbt test \
+            --select path:models/gold \
+            --profiles-dir .
+
+      # Pipeline Completion
+
+      - name: Pipeline Successful
+        run: |
+          echo "## Walmart Data Pipeline Successful" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Bronze ingestion completed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Silver transformations completed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Gold dimensions and facts completed" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Data quality tests passed" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Cleanup Credentials
+        if: always()
+        run: rm -f profiles.yml
