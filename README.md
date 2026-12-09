@@ -29,8 +29,6 @@ The pipeline supports dual orchestration through Apache Airflow with Docker for 
 ## Architecture
 
 ```mermaid
-
-```mermaid
 flowchart TD
     R[GitHub Repository] --> CI[GitHub Actions CI]
     R --> CD[GitHub Actions Cloud Execution]
@@ -67,7 +65,7 @@ flowchart TD
     CI -. Code Validation .-> T
 ```
 
-```
+
 
 ## Technology stack
 
