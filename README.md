@@ -1,8 +1,13 @@
 # Walmart End-to-End Data Engineering Pipeline
 
+
+[![Live Pipeline](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/workflows/pipeline.yml/badge.svg)](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/workflows/pipeline.yml)
+
 ![CI](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/Python-3.14-blue) ![dbt](https://img.shields.io/badge/dbt-1.12.8-orange) ![Airflow](https://img.shields.io/badge/Airflow-3.4.0-blue) ![Storage](https://img.shields.io/badge/Storage-AWS%20S3-orange)
 
-An end-to-end data engineering portfolio project that ingests retail data from Neon PostgreSQL into Databricks, transforms it through a medallion architecture using dbt, and publishes analytical Delta tables directly to Amazon S3. Apache Airflow orchestrates the pipeline, while GitHub Actions provides continuous integration without running cloud workloads.
+An end-to-end data engineering portfolio project that ingests retail data from Neon PostgreSQL into Databricks, transforms it through a medallion architecture using dbt, and publishes analytical Delta tables directly to Amazon S3.
+
+The pipeline supports dual orchestration through Apache Airflow with Docker for local execution and GitHub Actions for remote cloud execution. The entire pipeline can be triggered remotely without requiring a local machine or an additional dedicated server.
 
 > Portfolio project using a Walmart-themed retail dataset; not an official Walmart production system.
 
@@ -24,24 +29,44 @@ An end-to-end data engineering portfolio project that ingests retail data from N
 ## Architecture
 
 ```mermaid
+
+```mermaid
 flowchart TD
-    N[Neon PostgreSQL - raw schema] --> I[Databricks ingestion job]
-    I --> B[Bronze - six source tables]
-    B --> T[Silver Technical - six dbt models]
-    T --> O[Silver Business - order-item OBT]
-    O --> F[Gold - fact_orders]
-    O --> D[Gold - customer, product and store snapshots]
-    T --> E[Employee ephemeral model]
-    E --> H[Gold - employee snapshot]
-    F --> S[(AWS S3 - external Delta tables)]
+    R[GitHub Repository] --> CI[GitHub Actions CI]
+    R --> CD[GitHub Actions Cloud Execution]
+
+    A[Apache Airflow in Docker] --> I
+    CD --> I
+    GS[GitHub Secrets] -. Authentication .-> CD
+
+    N[Neon PostgreSQL] --> I[Databricks Ingestion Job]
+    I --> B[Bronze - Six Source Tables]
+    B --> T[Silver Technical - Six dbt Models]
+    T --> O[Silver Business - Order Item OBT]
+
+    O --> F[Gold - Fact Orders]
+    O --> D[Gold - Customer, Product and Store Dimensions]
+
+    T --> E[Employee Ephemeral Model]
+    E --> H[Gold - Employee Dimension]
+
+    F --> S[(AWS S3 - External Delta Tables)]
     D --> S
     H --> S
-    A[Apache Airflow in Docker] -. orchestrates .-> I
-    A -. orchestrates .-> T
-    A -. orchestrates .-> O
-    A -. orchestrates .-> F
-    G[GitHub Actions] -. static validation .-> A
-    G -. static validation .-> T
+
+    A -. Local Orchestration .-> T
+    A -. Local Orchestration .-> O
+    A -. Local Orchestration .-> F
+
+    CD -. Cloud Orchestration .-> T
+    CD -. Cloud Orchestration .-> O
+    CD -. Cloud Orchestration .-> F
+    CD -. Cloud Orchestration .-> D
+    CD -. Cloud Orchestration .-> H
+
+    CI -. Code Validation .-> T
+```
+
 ```
 
 ## Technology stack
@@ -333,7 +358,6 @@ The workflow at `.github/workflows/ci.yml` runs on pushes and pull requests to `
 
 The first workflow run succeeded in 25 seconds (commit `82018c4`). CI does not connect to the live warehouse or deploy Airflow. Continuous deployment is intentionally out of scope.
 
-<!-- Optional additional evidence: ![GitHub Actions success](docs/images/16-github-actions.png) -->
 
 [View GitHub Actions runs](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions)
 
@@ -367,6 +391,149 @@ The first workflow run succeeded in 25 seconds (commit `82018c4`). CI does not c
 ├── .gitignore
 └── README.md
 ```
+
+
+## 8. Remote Cloud Execution with GitHub Actions
+
+The pipeline has been extended to support fully remote, on-demand cloud execution through GitHub Actions, eliminating dependency on a local machine during execution.
+
+A dedicated workflow, `.github/workflows/pipeline.yml`, replicates the existing 11-task Apache Airflow orchestration sequence using GitHub-hosted Ubuntu runners.
+
+### Cloud Execution Architecture
+
+```mermaid
+flowchart TD
+    A[Manual Workflow Trigger] --> B[GitHub Actions Runner]
+    S[GitHub Repository Secrets] --> B
+
+    B --> C[Python 3.14 and UV Setup]
+    C --> D[Install Locked Dependencies]
+    D --> E[Generate Temporary dbt Profile]
+    E --> F[Validate Databricks Connection]
+
+    F --> G[Trigger Databricks Ingestion Job]
+    G --> H[Bronze Layer]
+    H --> I[Silver Technical Layer]
+    I --> J[Technical Data Quality Tests]
+    J --> K[Silver Business Layer]
+    K --> L[Business Data Quality Tests]
+    L --> M[Compile Ephemeral Models]
+    M --> N[SCD Type 2 Dimensions]
+    N --> O[Gold Fact Tables]
+    O --> P[Gold Data Quality Tests]
+    P --> Q[Pipeline Success Summary]
+    Q --> R[Credential Cleanup]
+
+    N --> AWS[(AWS S3 Delta Storage)]
+    O --> AWS
+```
+
+### Cloud Workflow Features
+
+- Laptop-independent pipeline execution.
+- Manual execution through GitHub Actions.
+- Reproducible environment using Python 3.14 and UV.
+- Secure authentication through GitHub repository secrets.
+- Dynamic generation of the dbt connection profile.
+- Databricks ingestion job triggering and status monitoring through the Databricks SDK.
+- Sequential execution of all 11 pipeline tasks.
+- Automated data quality validation.
+- Concurrency control to prevent overlapping cloud executions.
+- Automatic temporary profile cleanup.
+- Centralized execution logs and workflow summaries.
+- No additional dedicated server or persistent Airflow hosting required.
+
+### Secure Credential Management
+
+The following GitHub repository secrets are configured:
+
+| Secret | Purpose |
+|---|---|
+| `DATABRICKS_HOST` | Databricks workspace URL |
+| `DATABRICKS_TOKEN` | Secure Databricks authentication |
+| `DATABRICKS_HTTP_PATH` | SQL warehouse connection |
+| `DATABRICKS_JOB_ID` | Databricks ingestion job identifier |
+
+Credentials are injected into the execution environment at runtime. The dbt profile is generated dynamically and removed after workflow execution.
+
+### Verified Cloud Execution Results
+
+The first remote cloud execution completed successfully on December 9, 2026.
+
+| Metric | Result |
+|---|---:|
+| Workflow run | #1 |
+| Execution status | Success |
+| Total workflow duration | 5m 41s |
+| Job execution duration | 5m 37s |
+| Pipeline tasks completed | 11/11 |
+| Failed steps | 0 |
+| Credential cleanup | Successful |
+| Execution environment | GitHub-hosted Ubuntu |
+| Trigger type | Manual |
+
+### Individual Task Performance
+
+| Task | Duration | Status |
+|---|---:|---|
+| CDC Ingestion | 2m 19s | Success |
+| Clean Target | 0s | Success |
+| Source Freshness | 7s | Success |
+| Silver Technical Layer | 34s | Success |
+| Silver Technical Tests | 9s | Success |
+| Silver Business Layer | 10s | Success |
+| Silver Business Tests | 8s | Success |
+| Gold Ephemeral Models | 6s | Success |
+| Gold Dimensions SCD Type 2 | 56s | Success |
+| Gold Fact Tables | 19s | Success |
+| Gold Data Quality Tests | 12s | Success |
+
+### Cloud Execution Screenshots
+
+<img width="2560" height="1600" alt="image" src="https://github.com/user-attachments/assets/194529df-57cb-4df1-81c5-6c4ab4876047" />
+
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── pipeline.yml
+
+
+### Dual Orchestration Strategy
+
+| Feature | Apache Airflow | GitHub Actions |
+|---|---|---|
+| Execution environment | Local Docker | Cloud-hosted runner |
+| Pipeline tasks | 11 | 11 |
+| Local machine required | Yes | No |
+| Manual triggering | Supported | Supported |
+| Execution monitoring | Airflow UI | GitHub Actions logs |
+| Additional server required | No | No |
+| Execution status | Verified | Verified |
+
+### Execute the Live Pipeline
+
+1. Open the GitHub Actions tab.
+2. Select Walmart Live Data Pipeline.
+3. Click Run workflow.
+4. Select the main branch.
+5. Trigger the workflow.
+6. Monitor execution through GitHub Actions logs.
+
+Repository write permissions are required to trigger the workflow.
+
+- [Live Pipeline Workflow](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/workflows/pipeline.yml)
+- [Successful Cloud Execution](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/runs/48348966973)
+
+### Cost Optimization
+
+The cloud execution architecture eliminates the need for an additional EC2 instance, managed Airflow service or continuously running virtual machine.
+
+Manual triggering prevents unnecessary compute consumption. GitHub-hosted standard runners can be used without additional hosting charges for public repositories, subject to applicable limits.
+
+Existing Databricks compute and AWS S3 storage charges or quotas still apply.
+
+The local Airflow DAG and remote GitHub Actions workflow should not be executed simultaneously because both operate on the same target tables.
+
 
 ## Reproduce the project
 
@@ -443,6 +610,18 @@ The pipeline has completed an end-to-end Airflow run with 11 successful tasks, a
 | Fact row multiplication | Check join cardinality and enforce order-item uniqueness |
 | Singular test syntax error | Use double-brace Jinja references and remove obsolete columns |
 | S3 write validation failure | Review external location, IAM role, permissions boundary and read-only settings |
+| Live workflow not triggered automatically | Open GitHub Actions and manually trigger `Walmart Live Data Pipeline` |
+| Workflow status not updating | Hard refresh the GitHub Actions page or open the individual workflow run |
+| Duplicate workflow triggered | Cancel the unnecessary run to avoid additional compute consumption |
+| Databricks authentication failed | Verify `DATABRICKS_HOST` and `DATABRICKS_TOKEN` in GitHub Secrets |
+| SQL warehouse connection failed | Verify `DATABRICKS_HTTP_PATH` and warehouse availability |
+| Databricks ingestion job failed | Verify `DATABRICKS_JOB_ID`, job permissions and Databricks execution logs |
+| Ingestion exceeds 30 minutes | Check Databricks job logs and compute availability |
+| Incorrect dbt target schema | Ensure the workflow uses `target: dev` and `schema: dbt_schema` |
+| Cloud dbt tests failed | Expand the failed GitHub Actions step and inspect dbt test logs |
+| Concurrent pipeline execution | Avoid running local Airflow and GitHub Actions simultaneously |
+| GitHub Secrets missing or expired | Update the required repository secrets and rerun the workflow |
+| Unexpected cloud consumption | Check Databricks compute usage and AWS billing; retain manual triggering |
 
 ## Screenshot index
 
