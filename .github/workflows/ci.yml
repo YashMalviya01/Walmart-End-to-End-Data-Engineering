@@ -1,0 +1,73 @@
+name: Walmart Data Engineering CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Data Engineering Pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install UV
+        uses: astral-sh/setup-uv@v6
+
+      - name: Setup Python
+        run: uv python install 3.14
+
+      - name: Install Project Dependencies
+        run: uv sync --locked
+
+      - name: Validate Python Syntax
+        run: |
+          uv run python -m compileall -q airflow/dags src
+
+      - name: Create CI dbt Profile
+        working-directory: walmart_project
+        run: |
+          cat > profiles.yml <<'PROFILE'
+          walmart_project:
+            target: ci
+            outputs:
+              ci:
+                type: databricks
+                catalog: walmart
+                schema: default
+                host: ci-placeholder.cloud.databricks.com
+                http_path: /sql/1.0/warehouses/placeholder
+                token: ci-placeholder-token
+                threads: 1
+          PROFILE
+
+      - name: Install dbt Packages
+        working-directory: walmart_project
+        run: uv run dbt deps --profiles-dir .
+
+      - name: Validate dbt Project
+        working-directory: walmart_project
+        run: uv run dbt parse --profiles-dir .
+
+      - name: List dbt Resources
+        working-directory: walmart_project
+        run: uv run dbt ls --profiles-dir .
+
+      - name: Check Tracked Sensitive Files
+        run: |
+          if git ls-files | grep -E '(^|/)(profiles\.yml|\.env|\.databrickscfg|test_databricks\.py)$'; then
+            echo "Sensitive files detected!"
+            exit 1
+          fi
+
+      - name: Validation Successful
+        run: echo "Walmart pipeline CI validation completed."

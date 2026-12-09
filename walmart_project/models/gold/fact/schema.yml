@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: fact_orders
+    description: "Gold sales fact table at order-item granularity, stored in AWS S3."
+
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: product_id
+        data_tests:
+          - not_null
+
+      - name: store_id
+        data_tests:
+          - not_null

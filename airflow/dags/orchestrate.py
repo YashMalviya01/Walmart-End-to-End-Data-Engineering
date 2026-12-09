@@ -120,7 +120,7 @@ def orchestrate():
         task_id="silver_business_tests",
         cwd=DBT_PROJECT_DIR,
         bash_command=(
-            "dbt test --select path:models/silver_b "
+            "dbt test --select path:models/silver_b test_obt "
             "--profiles-dir ."
         )
     )
@@ -150,6 +150,15 @@ def orchestrate():
         )
     )
 
+    gold_tests = BashOperator(
+        task_id="gold_tests",
+        cwd=DBT_PROJECT_DIR,
+        bash_command=(
+            "dbt test --select path:models/gold "
+            "--profiles-dir ."
+        )
+    )
+
     (
         ingest_cdc()
         >> clean_target
@@ -161,6 +170,7 @@ def orchestrate():
         >> gold_ephemeral
         >> gold_dimensions
         >> gold_facts
+        >> gold_tests
     )
 
 
