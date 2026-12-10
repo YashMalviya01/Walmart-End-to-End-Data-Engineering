@@ -1,0 +1,206 @@
+{
+  "top_products": [
+    {
+      "product_id": 142,
+      "product_name": "Arm Product",
+      "revenue": 60900.45,
+      "units_sold": 201,
+      "orders": 76
+    },
+    {
+      "product_id": 29,
+      "product_name": "Left Product",
+      "revenue": 60838.21,
+      "units_sold": 220,
+      "orders": 86
+    },
+    {
+      "product_id": 357,
+      "product_name": "Quickly Product",
+      "revenue": 58573.26,
+      "units_sold": 225,
+      "orders": 77
+    },
+    {
+      "product_id": 355,
+      "product_name": "East Product",
+      "revenue": 55132.95,
+      "units_sold": 199,
+      "orders": 77
+    },
+    {
+      "product_id": 466,
+      "product_name": "Board Product",
+      "revenue": 54114.11,
+      "units_sold": 211,
+      "orders": 79
+    },
+    {
+      "product_id": 38,
+      "product_name": "Everyone Product",
+      "revenue": 53742.35,
+      "units_sold": 194,
+      "orders": 71
+    },
+    {
+      "product_id": 175,
+      "product_name": "Attack Product",
+      "revenue": 53565.31,
+      "units_sold": 179,
+      "orders": 61
+    },
+    {
+      "product_id": 5,
+      "product_name": "Each Product",
+      "revenue": 53081.77,
+      "units_sold": 179,
+      "orders": 66
+    },
+    {
+      "product_id": 473,
+      "product_name": "Hospital Product",
+      "revenue": 52231.31,
+      "units_sold": 209,
+      "orders": 73
+    },
+    {
+      "product_id": 127,
+      "product_name": "Mean Product",
+      "revenue": 52107.68,
+      "units_sold": 183,
+      "orders": 69
+    },
+    {
+      "product_id": 275,
+      "product_name": "Might Product",
+      "revenue": 51828.32,
+      "units_sold": 189,
+      "orders": 77
+    },
+    {
+      "product_id": 420,
+      "product_name": "House Product",
+      "revenue": 51658.05,
+      "units_sold": 196,
+      "orders": 74
+    },
+    {
+      "product_id": 243,
+      "product_name": "General Product",
+      "revenue": 51493.84,
+      "units_sold": 174,
+      "orders": 65
+    },
+    {
+      "product_id": 94,
+      "product_name": "Fast Product",
+      "revenue": 51144.48,
+      "units_sold": 187,
+      "orders": 68
+    },
+    {
+      "product_id": 320,
+      "product_name": "Phone Product",
+      "revenue": 51052.48,
+      "units_sold": 187,
+      "orders": 77
+    },
+    {
+      "product_id": 351,
+      "product_name": "Stage Product",
+      "revenue": 50749.82,
+      "units_sold": 175,
+      "orders": 69
+    },
+    {
+      "product_id": 459,
+      "product_name": "Suggest Product",
+      "revenue": 50744.14,
+      "units_sold": 168,
+      "orders": 63
+    },
+    {
+      "product_id": 444,
+      "product_name": "Wait Product",
+      "revenue": 50516.7,
+      "units_sold": 182,
+      "orders": 68
+    },
+    {
+      "product_id": 483,
+      "product_name": "Likely Product",
+      "revenue": 50371.79,
+      "units_sold": 187,
+      "orders": 73
+    },
+    {
+      "product_id": 69,
+      "product_name": "Politics Product",
+      "revenue": 50112.37,
+      "units_sold": 188,
+      "orders": 68
+    }
+  ],
+  "category_sales": [
+    {
+      "category": "Electronics",
+      "revenue": 3364618.8,
+      "units_sold": 13242
+    },
+    {
+      "category": "Clothing",
+      "revenue": 3323388.06,
+      "units_sold": 13220
+    },
+    {
+      "category": "Grocery",
+      "revenue": 3290031.88,
+      "units_sold": 12984
+    },
+    {
+      "category": "Sports",
+      "revenue": 3202731.59,
+      "units_sold": 12660
+    },
+    {
+      "category": "Toys",
+      "revenue": 3050311.04,
+      "units_sold": 11994
+    },
+    {
+      "category": "Home",
+      "revenue": 2716715.19,
+      "units_sold": 10930
+    }
+  ],
+  "brand_sales": [
+    {
+      "brand": "Apple",
+      "revenue": 2984932.71
+    },
+    {
+      "brand": "Adidas",
+      "revenue": 2902704.46
+    },
+    {
+      "brand": "LG",
+      "revenue": 2762055.89
+    },
+    {
+      "brand": "Samsung",
+      "revenue": 2727348.9
+    },
+    {
+      "brand": "Sony",
+      "revenue": 2644261.58
+    },
+    {
+      "brand": "Nike",
+      "revenue": 2547265.15
+    },
+    {
+      "brand": "Nestle",
+      "revenue": 2379227.87
+    }
+  ]
+}

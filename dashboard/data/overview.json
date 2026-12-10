@@ -1,0 +1,12 @@
+{
+  "total_revenue": 18947796.56,
+  "total_orders": 10000,
+  "total_customers": 1991,
+  "total_products": 500,
+  "total_stores": 25,
+  "total_employees": 250,
+  "total_units_sold": 75030,
+  "average_order_value": 1894.78,
+  "total_order_items": 30021,
+  "last_updated": "2026-12-10T11:50:59.591356+00:00"
+}

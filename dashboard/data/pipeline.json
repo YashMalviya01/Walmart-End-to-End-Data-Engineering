@@ -1,0 +1,41 @@
+{
+  "gold_tables": 5,
+  "total_gold_records": 32787,
+  "fact_records": 30021,
+  "unique_order_items": 30021,
+  "duplicate_order_items": 0,
+  "scd_type_2_dimensions": 4,
+  "storage": "AWS S3",
+  "file_format": "Delta Lake",
+  "tables": [
+    {
+      "name": "dim_customers",
+      "records": 1991,
+      "current_records": 1991,
+      "historical_records": 0
+    },
+    {
+      "name": "dim_employees",
+      "records": 250,
+      "current_records": 250,
+      "historical_records": 0
+    },
+    {
+      "name": "dim_products",
+      "records": 500,
+      "current_records": 500,
+      "historical_records": 0
+    },
+    {
+      "name": "dim_stores",
+      "records": 25,
+      "current_records": 25,
+      "historical_records": 0
+    },
+    {
+      "name": "fact_orders",
+      "records": 30021
+    }
+  ],
+  "last_extracted": "2026-12-10T11:50:59.647791+00:00"
+}

@@ -1,0 +1,969 @@
+{
+  "total_employees": 250,
+  "average_salary": 66231.43,
+  "job_distribution": [
+    {
+      "job_title": "Accommodation manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Accountant, chartered",
+      "employees": 1
+    },
+    {
+      "job_title": "Accountant, chartered certified",
+      "employees": 1
+    },
+    {
+      "job_title": "Accountant, chartered management",
+      "employees": 1
+    },
+    {
+      "job_title": "Acupuncturist",
+      "employees": 1
+    },
+    {
+      "job_title": "Administrator, arts",
+      "employees": 1
+    },
+    {
+      "job_title": "Administrator, charities/voluntary organisations",
+      "employees": 1
+    },
+    {
+      "job_title": "Administrator, local government",
+      "employees": 2
+    },
+    {
+      "job_title": "Air cabin crew",
+      "employees": 1
+    },
+    {
+      "job_title": "Airline pilot",
+      "employees": 2
+    },
+    {
+      "job_title": "Analytical chemist",
+      "employees": 1
+    },
+    {
+      "job_title": "Animator",
+      "employees": 1
+    },
+    {
+      "job_title": "Applications developer",
+      "employees": 1
+    },
+    {
+      "job_title": "Art gallery manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Automotive engineer",
+      "employees": 2
+    },
+    {
+      "job_title": "Barista",
+      "employees": 1
+    },
+    {
+      "job_title": "Barrister",
+      "employees": 1
+    },
+    {
+      "job_title": "Barrister's clerk",
+      "employees": 1
+    },
+    {
+      "job_title": "Broadcast presenter",
+      "employees": 1
+    },
+    {
+      "job_title": "Building control surveyor",
+      "employees": 1
+    },
+    {
+      "job_title": "Building surveyor",
+      "employees": 1
+    },
+    {
+      "job_title": "Call centre manager",
+      "employees": 2
+    },
+    {
+      "job_title": "Chartered accountant",
+      "employees": 1
+    },
+    {
+      "job_title": "Chartered certified accountant",
+      "employees": 1
+    },
+    {
+      "job_title": "Chartered management accountant",
+      "employees": 1
+    },
+    {
+      "job_title": "Chief Operating Officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Chief Strategy Officer",
+      "employees": 2
+    },
+    {
+      "job_title": "Clinical biochemist",
+      "employees": 2
+    },
+    {
+      "job_title": "Clinical research associate",
+      "employees": 1
+    },
+    {
+      "job_title": "Clinical scientist, histocompatibility and immunogenetics",
+      "employees": 1
+    },
+    {
+      "job_title": "Commissioning editor",
+      "employees": 1
+    },
+    {
+      "job_title": "Community education officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Computer games developer",
+      "employees": 1
+    },
+    {
+      "job_title": "Conference centre manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Conservation officer, nature",
+      "employees": 1
+    },
+    {
+      "job_title": "Contracting civil engineer",
+      "employees": 1
+    },
+    {
+      "job_title": "Copywriter, advertising",
+      "employees": 1
+    },
+    {
+      "job_title": "Counsellor",
+      "employees": 1
+    },
+    {
+      "job_title": "Customer service manager",
+      "employees": 2
+    },
+    {
+      "job_title": "Dance movement psychotherapist",
+      "employees": 1
+    },
+    {
+      "job_title": "Database administrator",
+      "employees": 1
+    },
+    {
+      "job_title": "Dealer",
+      "employees": 1
+    },
+    {
+      "job_title": "Designer, blown glass/stained glass",
+      "employees": 1
+    },
+    {
+      "job_title": "Designer, industrial/product",
+      "employees": 1
+    },
+    {
+      "job_title": "Designer, jewellery",
+      "employees": 1
+    },
+    {
+      "job_title": "Designer, television/film set",
+      "employees": 1
+    },
+    {
+      "job_title": "Development worker, community",
+      "employees": 1
+    },
+    {
+      "job_title": "Development worker, international aid",
+      "employees": 1
+    },
+    {
+      "job_title": "Diagnostic radiographer",
+      "employees": 1
+    },
+    {
+      "job_title": "Doctor, general practice",
+      "employees": 2
+    },
+    {
+      "job_title": "Doctor, hospital",
+      "employees": 1
+    },
+    {
+      "job_title": "Drilling engineer",
+      "employees": 1
+    },
+    {
+      "job_title": "Ecologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Economist",
+      "employees": 2
+    },
+    {
+      "job_title": "Education officer, community",
+      "employees": 1
+    },
+    {
+      "job_title": "Education officer, museum",
+      "employees": 2
+    },
+    {
+      "job_title": "Electrical engineer",
+      "employees": 2
+    },
+    {
+      "job_title": "Embryologist, clinical",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, automotive",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, broadcasting (operations)",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, building services",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, land",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, maintenance (IT)",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, manufacturing",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, manufacturing systems",
+      "employees": 1
+    },
+    {
+      "job_title": "Engineer, water",
+      "employees": 1
+    },
+    {
+      "job_title": "English as a foreign language teacher",
+      "employees": 1
+    },
+    {
+      "job_title": "Environmental consultant",
+      "employees": 1
+    },
+    {
+      "job_title": "Equality and diversity officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Exercise physiologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Facilities manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Fast food restaurant manager",
+      "employees": 2
+    },
+    {
+      "job_title": "Financial trader",
+      "employees": 1
+    },
+    {
+      "job_title": "Forensic psychologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Geophysical data processor",
+      "employees": 1
+    },
+    {
+      "job_title": "Health service manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Herbalist",
+      "employees": 1
+    },
+    {
+      "job_title": "Horticultural therapist",
+      "employees": 1
+    },
+    {
+      "job_title": "Horticulturist, amenity",
+      "employees": 1
+    },
+    {
+      "job_title": "Horticulturist, commercial",
+      "employees": 1
+    },
+    {
+      "job_title": "Housing manager/officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Hydrogeologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Hydrographic surveyor",
+      "employees": 1
+    },
+    {
+      "job_title": "IT consultant",
+      "employees": 1
+    },
+    {
+      "job_title": "IT sales professional",
+      "employees": 1
+    },
+    {
+      "job_title": "Immigration officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Immunologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Information systems manager",
+      "employees": 2
+    },
+    {
+      "job_title": "Insurance broker",
+      "employees": 1
+    },
+    {
+      "job_title": "Insurance underwriter",
+      "employees": 1
+    },
+    {
+      "job_title": "Intelligence analyst",
+      "employees": 2
+    },
+    {
+      "job_title": "Interior and spatial designer",
+      "employees": 1
+    },
+    {
+      "job_title": "Investment banker, corporate",
+      "employees": 1
+    },
+    {
+      "job_title": "Jewellery designer",
+      "employees": 1
+    },
+    {
+      "job_title": "Land/geomatics surveyor",
+      "employees": 1
+    },
+    {
+      "job_title": "Landscape architect",
+      "employees": 1
+    },
+    {
+      "job_title": "Lawyer",
+      "employees": 2
+    },
+    {
+      "job_title": "Learning disability nurse",
+      "employees": 2
+    },
+    {
+      "job_title": "Lecturer, further education",
+      "employees": 1
+    },
+    {
+      "job_title": "Legal secretary",
+      "employees": 1
+    },
+    {
+      "job_title": "Lexicographer",
+      "employees": 1
+    },
+    {
+      "job_title": "Licensed conveyancer",
+      "employees": 1
+    },
+    {
+      "job_title": "Location manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Loss adjuster, chartered",
+      "employees": 1
+    },
+    {
+      "job_title": "Make",
+      "employees": 1
+    },
+    {
+      "job_title": "Management consultant",
+      "employees": 3
+    },
+    {
+      "job_title": "Market researcher",
+      "employees": 1
+    },
+    {
+      "job_title": "Marketing executive",
+      "employees": 1
+    },
+    {
+      "job_title": "Mechanical engineer",
+      "employees": 1
+    },
+    {
+      "job_title": "Media buyer",
+      "employees": 1
+    },
+    {
+      "job_title": "Medical laboratory scientific officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Merchant navy officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Metallurgist",
+      "employees": 3
+    },
+    {
+      "job_title": "Microbiologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Midwife",
+      "employees": 2
+    },
+    {
+      "job_title": "Minerals surveyor",
+      "employees": 1
+    },
+    {
+      "job_title": "Mining engineer",
+      "employees": 1
+    },
+    {
+      "job_title": "Nurse, mental health",
+      "employees": 1
+    },
+    {
+      "job_title": "Occupational hygienist",
+      "employees": 1
+    },
+    {
+      "job_title": "Oceanographer",
+      "employees": 1
+    },
+    {
+      "job_title": "Operations geologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Optician, dispensing",
+      "employees": 1
+    },
+    {
+      "job_title": "Osteopath",
+      "employees": 1
+    },
+    {
+      "job_title": "Paramedic",
+      "employees": 1
+    },
+    {
+      "job_title": "Personal assistant",
+      "employees": 1
+    },
+    {
+      "job_title": "Personnel officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Pharmacist, community",
+      "employees": 1
+    },
+    {
+      "job_title": "Photographer",
+      "employees": 1
+    },
+    {
+      "job_title": "Physicist, medical",
+      "employees": 2
+    },
+    {
+      "job_title": "Plant breeder/geneticist",
+      "employees": 1
+    },
+    {
+      "job_title": "Politician's assistant",
+      "employees": 1
+    },
+    {
+      "job_title": "Press sub",
+      "employees": 2
+    },
+    {
+      "job_title": "Primary school teacher",
+      "employees": 1
+    },
+    {
+      "job_title": "Print production planner",
+      "employees": 1
+    },
+    {
+      "job_title": "Probation officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Production designer, theatre/television/film",
+      "employees": 1
+    },
+    {
+      "job_title": "Production engineer",
+      "employees": 2
+    },
+    {
+      "job_title": "Production manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Programmer, applications",
+      "employees": 3
+    },
+    {
+      "job_title": "Programmer, systems",
+      "employees": 1
+    },
+    {
+      "job_title": "Proofreader",
+      "employees": 2
+    },
+    {
+      "job_title": "Psychologist, clinical",
+      "employees": 1
+    },
+    {
+      "job_title": "Psychologist, counselling",
+      "employees": 1
+    },
+    {
+      "job_title": "Psychologist, educational",
+      "employees": 1
+    },
+    {
+      "job_title": "Psychologist, forensic",
+      "employees": 1
+    },
+    {
+      "job_title": "Psychologist, prison and probation services",
+      "employees": 1
+    },
+    {
+      "job_title": "Psychotherapist, dance movement",
+      "employees": 1
+    },
+    {
+      "job_title": "Quarry manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Radio producer",
+      "employees": 1
+    },
+    {
+      "job_title": "Radiographer, diagnostic",
+      "employees": 1
+    },
+    {
+      "job_title": "Records manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Research officer, trade union",
+      "employees": 1
+    },
+    {
+      "job_title": "Research scientist (life sciences)",
+      "employees": 1
+    },
+    {
+      "job_title": "Restaurant manager, fast food",
+      "employees": 1
+    },
+    {
+      "job_title": "Retail banker",
+      "employees": 1
+    },
+    {
+      "job_title": "Retail buyer",
+      "employees": 1
+    },
+    {
+      "job_title": "Retail manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Retail merchandiser",
+      "employees": 1
+    },
+    {
+      "job_title": "Risk analyst",
+      "employees": 1
+    },
+    {
+      "job_title": "Runner, broadcasting/film/video",
+      "employees": 1
+    },
+    {
+      "job_title": "Rural practice surveyor",
+      "employees": 1
+    },
+    {
+      "job_title": "Sales professional, IT",
+      "employees": 1
+    },
+    {
+      "job_title": "Sales promotion account executive",
+      "employees": 1
+    },
+    {
+      "job_title": "Science writer",
+      "employees": 1
+    },
+    {
+      "job_title": "Scientist, audiological",
+      "employees": 1
+    },
+    {
+      "job_title": "Scientist, research (physical sciences)",
+      "employees": 1
+    },
+    {
+      "job_title": "Scientist, water quality",
+      "employees": 1
+    },
+    {
+      "job_title": "Secondary school teacher",
+      "employees": 1
+    },
+    {
+      "job_title": "Secretary/administrator",
+      "employees": 3
+    },
+    {
+      "job_title": "Social research officer, government",
+      "employees": 1
+    },
+    {
+      "job_title": "Social researcher",
+      "employees": 2
+    },
+    {
+      "job_title": "Software engineer",
+      "employees": 2
+    },
+    {
+      "job_title": "Solicitor",
+      "employees": 1
+    },
+    {
+      "job_title": "Solicitor, Scotland",
+      "employees": 1
+    },
+    {
+      "job_title": "Special effects artist",
+      "employees": 1
+    },
+    {
+      "job_title": "Speech and language therapist",
+      "employees": 1
+    },
+    {
+      "job_title": "Sport and exercise psychologist",
+      "employees": 1
+    },
+    {
+      "job_title": "Sports administrator",
+      "employees": 1
+    },
+    {
+      "job_title": "Sports coach",
+      "employees": 4
+    },
+    {
+      "job_title": "Sports development officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Sports therapist",
+      "employees": 1
+    },
+    {
+      "job_title": "Stage manager",
+      "employees": 2
+    },
+    {
+      "job_title": "Statistician",
+      "employees": 1
+    },
+    {
+      "job_title": "Structural engineer",
+      "employees": 1
+    },
+    {
+      "job_title": "Sub",
+      "employees": 1
+    },
+    {
+      "job_title": "Surveyor, hydrographic",
+      "employees": 1
+    },
+    {
+      "job_title": "Surveyor, mining",
+      "employees": 1
+    },
+    {
+      "job_title": "TEFL teacher",
+      "employees": 1
+    },
+    {
+      "job_title": "Tax adviser",
+      "employees": 1
+    },
+    {
+      "job_title": "Teacher, English as a foreign language",
+      "employees": 3
+    },
+    {
+      "job_title": "Teacher, music",
+      "employees": 2
+    },
+    {
+      "job_title": "Teacher, special educational needs",
+      "employees": 1
+    },
+    {
+      "job_title": "Teaching laboratory technician",
+      "employees": 1
+    },
+    {
+      "job_title": "Telecommunications researcher",
+      "employees": 1
+    },
+    {
+      "job_title": "Television floor manager",
+      "employees": 2
+    },
+    {
+      "job_title": "Television production assistant",
+      "employees": 1
+    },
+    {
+      "job_title": "Theatre manager",
+      "employees": 1
+    },
+    {
+      "job_title": "Therapist, speech and language",
+      "employees": 1
+    },
+    {
+      "job_title": "Therapist, sports",
+      "employees": 1
+    },
+    {
+      "job_title": "Trade mark attorney",
+      "employees": 1
+    },
+    {
+      "job_title": "Training and development officer",
+      "employees": 1
+    },
+    {
+      "job_title": "Translator",
+      "employees": 1
+    },
+    {
+      "job_title": "Transport planner",
+      "employees": 1
+    },
+    {
+      "job_title": "Video editor",
+      "employees": 1
+    },
+    {
+      "job_title": "Visual merchandiser",
+      "employees": 1
+    },
+    {
+      "job_title": "Water quality scientist",
+      "employees": 1
+    },
+    {
+      "job_title": "Web designer",
+      "employees": 2
+    },
+    {
+      "job_title": "Writer",
+      "employees": 2
+    },
+    {
+      "job_title": "Youth worker",
+      "employees": 1
+    }
+  ],
+  "store_workforce": [
+    {
+      "store_id": 1,
+      "employees": 8,
+      "store_name": "Walmart Store 1"
+    },
+    {
+      "store_id": 2,
+      "employees": 4,
+      "store_name": "Walmart Store 2"
+    },
+    {
+      "store_id": 3,
+      "employees": 9,
+      "store_name": "Walmart Store 3"
+    },
+    {
+      "store_id": 4,
+      "employees": 9,
+      "store_name": "Walmart Store 4"
+    },
+    {
+      "store_id": 5,
+      "employees": 8,
+      "store_name": "Walmart Store 5"
+    },
+    {
+      "store_id": 6,
+      "employees": 11,
+      "store_name": "Walmart Store 6"
+    },
+    {
+      "store_id": 7,
+      "employees": 9,
+      "store_name": "Walmart Store 7"
+    },
+    {
+      "store_id": 8,
+      "employees": 14,
+      "store_name": "Walmart Store 8"
+    },
+    {
+      "store_id": 9,
+      "employees": 8,
+      "store_name": "Walmart Store 9"
+    },
+    {
+      "store_id": 10,
+      "employees": 10,
+      "store_name": "Walmart Store 10"
+    },
+    {
+      "store_id": 11,
+      "employees": 7,
+      "store_name": "Walmart Store 11"
+    },
+    {
+      "store_id": 12,
+      "employees": 9,
+      "store_name": "Walmart Store 12"
+    },
+    {
+      "store_id": 13,
+      "employees": 10,
+      "store_name": "Walmart Store 13"
+    },
+    {
+      "store_id": 14,
+      "employees": 11,
+      "store_name": "Walmart Store 14"
+    },
+    {
+      "store_id": 15,
+      "employees": 12,
+      "store_name": "Walmart Store 15"
+    },
+    {
+      "store_id": 16,
+      "employees": 8,
+      "store_name": "Walmart Store 16"
+    },
+    {
+      "store_id": 17,
+      "employees": 5,
+      "store_name": "Walmart Store 17"
+    },
+    {
+      "store_id": 18,
+      "employees": 18,
+      "store_name": "Walmart Store 18"
+    },
+    {
+      "store_id": 19,
+      "employees": 17,
+      "store_name": "Walmart Store 19"
+    },
+    {
+      "store_id": 20,
+      "employees": 9,
+      "store_name": "Walmart Store 20"
+    },
+    {
+      "store_id": 21,
+      "employees": 10,
+      "store_name": "Walmart Store 21"
+    },
+    {
+      "store_id": 22,
+      "employees": 6,
+      "store_name": "Walmart Store 22"
+    },
+    {
+      "store_id": 23,
+      "employees": 12,
+      "store_name": "Walmart Store 23"
+    },
+    {
+      "store_id": 24,
+      "employees": 12,
+      "store_name": "Walmart Store 24"
+    },
+    {
+      "store_id": 25,
+      "employees": 14,
+      "store_name": "Walmart Store 25"
+    }
+  ]
+}

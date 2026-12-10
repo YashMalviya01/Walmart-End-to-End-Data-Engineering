@@ -1,0 +1,341 @@
+{
+  "store_performance": [
+    {
+      "store_id": 10,
+      "store_name": "Walmart Store 10",
+      "store_city": "Nixonburgh",
+      "revenue": 840945.79,
+      "orders": 422,
+      "units_sold": 3246,
+      "customers": 381
+    },
+    {
+      "store_id": 23,
+      "store_name": "Walmart Store 23",
+      "store_city": "New Teresa",
+      "revenue": 834146.53,
+      "orders": 444,
+      "units_sold": 3335,
+      "customers": 404
+    },
+    {
+      "store_id": 22,
+      "store_name": "Walmart Store 22",
+      "store_city": "Kristaberg",
+      "revenue": 827663.99,
+      "orders": 406,
+      "units_sold": 3137,
+      "customers": 362
+    },
+    {
+      "store_id": 13,
+      "store_name": "Walmart Store 13",
+      "store_city": "Chrisstad",
+      "revenue": 815177.17,
+      "orders": 412,
+      "units_sold": 3184,
+      "customers": 386
+    },
+    {
+      "store_id": 21,
+      "store_name": "Walmart Store 21",
+      "store_city": "Sarahland",
+      "revenue": 814880.66,
+      "orders": 436,
+      "units_sold": 3245,
+      "customers": 399
+    },
+    {
+      "store_id": 17,
+      "store_name": "Walmart Store 17",
+      "store_city": "Jasmineburgh",
+      "revenue": 802285.8,
+      "orders": 431,
+      "units_sold": 3205,
+      "customers": 394
+    },
+    {
+      "store_id": 6,
+      "store_name": "Walmart Store 6",
+      "store_city": "New Brandontown",
+      "revenue": 780727.26,
+      "orders": 399,
+      "units_sold": 3072,
+      "customers": 360
+    },
+    {
+      "store_id": 3,
+      "store_name": "Walmart Store 3",
+      "store_city": "Jeanettemouth",
+      "revenue": 776718.43,
+      "orders": 421,
+      "units_sold": 3021,
+      "customers": 375
+    },
+    {
+      "store_id": 12,
+      "store_name": "Walmart Store 12",
+      "store_city": "East Vincentfurt",
+      "revenue": 775878.18,
+      "orders": 421,
+      "units_sold": 3047,
+      "customers": 384
+    },
+    {
+      "store_id": 4,
+      "store_name": "Walmart Store 4",
+      "store_city": "West Richardville",
+      "revenue": 771296.67,
+      "orders": 400,
+      "units_sold": 3050,
+      "customers": 360
+    },
+    {
+      "store_id": 19,
+      "store_name": "Walmart Store 19",
+      "store_city": "West Caleb",
+      "revenue": 767203.4,
+      "orders": 388,
+      "units_sold": 3029,
+      "customers": 351
+    },
+    {
+      "store_id": 18,
+      "store_name": "Walmart Store 18",
+      "store_city": "Whitestad",
+      "revenue": 753993.82,
+      "orders": 413,
+      "units_sold": 3064,
+      "customers": 366
+    },
+    {
+      "store_id": 20,
+      "store_name": "Walmart Store 20",
+      "store_city": "North Nicholas",
+      "revenue": 753686.55,
+      "orders": 392,
+      "units_sold": 2992,
+      "customers": 360
+    },
+    {
+      "store_id": 1,
+      "store_name": "Walmart Store 1",
+      "store_city": "South Nicolestad",
+      "revenue": 749008.26,
+      "orders": 403,
+      "units_sold": 3018,
+      "customers": 367
+    },
+    {
+      "store_id": 24,
+      "store_name": "Walmart Store 24",
+      "store_city": "West Matthew",
+      "revenue": 748301.37,
+      "orders": 395,
+      "units_sold": 2979,
+      "customers": 349
+    },
+    {
+      "store_id": 16,
+      "store_name": "Walmart Store 16",
+      "store_city": "Townsendshire",
+      "revenue": 746180.85,
+      "orders": 386,
+      "units_sold": 2900,
+      "customers": 349
+    },
+    {
+      "store_id": 25,
+      "store_name": "Walmart Store 25",
+      "store_city": "East Raymond",
+      "revenue": 742254.72,
+      "orders": 390,
+      "units_sold": 2927,
+      "customers": 355
+    },
+    {
+      "store_id": 11,
+      "store_name": "Walmart Store 11",
+      "store_city": "Mitchellton",
+      "revenue": 729061.21,
+      "orders": 396,
+      "units_sold": 2844,
+      "customers": 361
+    },
+    {
+      "store_id": 15,
+      "store_name": "Walmart Store 15",
+      "store_city": "Smithshire",
+      "revenue": 722229.75,
+      "orders": 377,
+      "units_sold": 2850,
+      "customers": 343
+    },
+    {
+      "store_id": 7,
+      "store_name": "Walmart Store 7",
+      "store_city": "North Stevenport",
+      "revenue": 716078.29,
+      "orders": 376,
+      "units_sold": 2841,
+      "customers": 338
+    },
+    {
+      "store_id": 5,
+      "store_name": "Walmart Store 5",
+      "store_city": "North Sabrinamouth",
+      "revenue": 714495.27,
+      "orders": 385,
+      "units_sold": 2865,
+      "customers": 347
+    },
+    {
+      "store_id": 9,
+      "store_name": "Walmart Store 9",
+      "store_city": "Johnsonberg",
+      "revenue": 711042.21,
+      "orders": 391,
+      "units_sold": 2880,
+      "customers": 353
+    },
+    {
+      "store_id": 8,
+      "store_name": "Walmart Store 8",
+      "store_city": "Port Lisamouth",
+      "revenue": 701327.54,
+      "orders": 387,
+      "units_sold": 2844,
+      "customers": 352
+    },
+    {
+      "store_id": 2,
+      "store_name": "Walmart Store 2",
+      "store_city": "New Williamfurt",
+      "revenue": 693773.45,
+      "orders": 366,
+      "units_sold": 2786,
+      "customers": 328
+    },
+    {
+      "store_id": 14,
+      "store_name": "Walmart Store 14",
+      "store_city": "Mollychester",
+      "revenue": 659439.39,
+      "orders": 363,
+      "units_sold": 2669,
+      "customers": 342
+    }
+  ],
+  "province_sales": [
+    {
+      "store_province": "Georgia",
+      "revenue": 711042.21,
+      "orders": 391
+    },
+    {
+      "store_province": "Hawaii",
+      "revenue": 722229.75,
+      "orders": 377
+    },
+    {
+      "store_province": "Idaho",
+      "revenue": 701327.54,
+      "orders": 387
+    },
+    {
+      "store_province": "Illinois",
+      "revenue": 1497309.63,
+      "orders": 798
+    },
+    {
+      "store_province": "Kansas",
+      "revenue": 729061.21,
+      "orders": 396
+    },
+    {
+      "store_province": "Kentucky",
+      "revenue": 742254.72,
+      "orders": 390
+    },
+    {
+      "store_province": "Louisiana",
+      "revenue": 714495.27,
+      "orders": 385
+    },
+    {
+      "store_province": "Maine",
+      "revenue": 775878.18,
+      "orders": 421
+    },
+    {
+      "store_province": "Maryland",
+      "revenue": 1595607.92,
+      "orders": 835
+    },
+    {
+      "store_province": "Michigan",
+      "revenue": 753993.82,
+      "orders": 413
+    },
+    {
+      "store_province": "Minnesota",
+      "revenue": 827663.99,
+      "orders": 406
+    },
+    {
+      "store_province": "Montana",
+      "revenue": 767203.4,
+      "orders": 388
+    },
+    {
+      "store_province": "New Jersey",
+      "revenue": 771296.67,
+      "orders": 400
+    },
+    {
+      "store_province": "North Dakota",
+      "revenue": 834146.53,
+      "orders": 444
+    },
+    {
+      "store_province": "Oklahoma",
+      "revenue": 840945.79,
+      "orders": 422
+    },
+    {
+      "store_province": "Oregon",
+      "revenue": 659439.39,
+      "orders": 363
+    },
+    {
+      "store_province": "Rhode Island",
+      "revenue": 776718.43,
+      "orders": 421
+    },
+    {
+      "store_province": "South Carolina",
+      "revenue": 1531255.46,
+      "orders": 788
+    },
+    {
+      "store_province": "Utah",
+      "revenue": 693773.45,
+      "orders": 366
+    },
+    {
+      "store_province": "Virginia",
+      "revenue": 746180.85,
+      "orders": 386
+    },
+    {
+      "store_province": "Washington",
+      "revenue": 802285.8,
+      "orders": 431
+    },
+    {
+      "store_province": "West Virginia",
+      "revenue": 753686.55,
+      "orders": 392
+    }
+  ]
+}

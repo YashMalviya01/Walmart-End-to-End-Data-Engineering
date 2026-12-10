@@ -1,0 +1,209 @@
+{
+  "total_customers": 1991,
+  "repeat_customers": 1918,
+  "single_order_customers": 73,
+  "repeat_customer_rate": 96.33,
+  "average_customer_spending": 9516.72,
+  "geographical_distribution": [
+    {
+      "customer_province": "Alabama",
+      "customers": 38
+    },
+    {
+      "customer_province": "Alaska",
+      "customers": 37
+    },
+    {
+      "customer_province": "Arizona",
+      "customers": 36
+    },
+    {
+      "customer_province": "Arkansas",
+      "customers": 33
+    },
+    {
+      "customer_province": "California",
+      "customers": 36
+    },
+    {
+      "customer_province": "Colorado",
+      "customers": 47
+    },
+    {
+      "customer_province": "Connecticut",
+      "customers": 33
+    },
+    {
+      "customer_province": "Delaware",
+      "customers": 41
+    },
+    {
+      "customer_province": "Florida",
+      "customers": 39
+    },
+    {
+      "customer_province": "Georgia",
+      "customers": 31
+    },
+    {
+      "customer_province": "Hawaii",
+      "customers": 41
+    },
+    {
+      "customer_province": "Idaho",
+      "customers": 41
+    },
+    {
+      "customer_province": "Illinois",
+      "customers": 52
+    },
+    {
+      "customer_province": "Indiana",
+      "customers": 42
+    },
+    {
+      "customer_province": "Iowa",
+      "customers": 43
+    },
+    {
+      "customer_province": "Kansas",
+      "customers": 42
+    },
+    {
+      "customer_province": "Kentucky",
+      "customers": 49
+    },
+    {
+      "customer_province": "Louisiana",
+      "customers": 36
+    },
+    {
+      "customer_province": "Maine",
+      "customers": 36
+    },
+    {
+      "customer_province": "Maryland",
+      "customers": 43
+    },
+    {
+      "customer_province": "Massachusetts",
+      "customers": 53
+    },
+    {
+      "customer_province": "Michigan",
+      "customers": 47
+    },
+    {
+      "customer_province": "Minnesota",
+      "customers": 36
+    },
+    {
+      "customer_province": "Mississippi",
+      "customers": 41
+    },
+    {
+      "customer_province": "Missouri",
+      "customers": 38
+    },
+    {
+      "customer_province": "Montana",
+      "customers": 37
+    },
+    {
+      "customer_province": "Nebraska",
+      "customers": 39
+    },
+    {
+      "customer_province": "Nevada",
+      "customers": 38
+    },
+    {
+      "customer_province": "New Hampshire",
+      "customers": 39
+    },
+    {
+      "customer_province": "New Jersey",
+      "customers": 45
+    },
+    {
+      "customer_province": "New Mexico",
+      "customers": 35
+    },
+    {
+      "customer_province": "New York",
+      "customers": 44
+    },
+    {
+      "customer_province": "North Carolina",
+      "customers": 35
+    },
+    {
+      "customer_province": "North Dakota",
+      "customers": 33
+    },
+    {
+      "customer_province": "Ohio",
+      "customers": 52
+    },
+    {
+      "customer_province": "Oklahoma",
+      "customers": 38
+    },
+    {
+      "customer_province": "Oregon",
+      "customers": 39
+    },
+    {
+      "customer_province": "Pennsylvania",
+      "customers": 42
+    },
+    {
+      "customer_province": "Rhode Island",
+      "customers": 38
+    },
+    {
+      "customer_province": "South Carolina",
+      "customers": 51
+    },
+    {
+      "customer_province": "South Dakota",
+      "customers": 43
+    },
+    {
+      "customer_province": "Tennessee",
+      "customers": 36
+    },
+    {
+      "customer_province": "Texas",
+      "customers": 22
+    },
+    {
+      "customer_province": "Utah",
+      "customers": 33
+    },
+    {
+      "customer_province": "Vermont",
+      "customers": 57
+    },
+    {
+      "customer_province": "Virginia",
+      "customers": 32
+    },
+    {
+      "customer_province": "Washington",
+      "customers": 38
+    },
+    {
+      "customer_province": "West Virginia",
+      "customers": 37
+    },
+    {
+      "customer_province": "Wisconsin",
+      "customers": 29
+    },
+    {
+      "customer_province": "Wyoming",
+      "customers": 48
+    }
+  ]
+}

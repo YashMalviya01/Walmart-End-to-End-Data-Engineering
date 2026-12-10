@@ -1,0 +1,29 @@
+{
+  "payment_methods": [
+    {
+      "payment_method": "Gift Card",
+      "revenue": 3874387.31,
+      "orders": 2005
+    },
+    {
+      "payment_method": "Online",
+      "revenue": 3807805.89,
+      "orders": 2000
+    },
+    {
+      "payment_method": "Credit Card",
+      "revenue": 3806728.61,
+      "orders": 2052
+    },
+    {
+      "payment_method": "Cash",
+      "revenue": 3790788.61,
+      "orders": 2006
+    },
+    {
+      "payment_method": "Debit Card",
+      "revenue": 3668086.14,
+      "orders": 1937
+    }
+  ]
+}
