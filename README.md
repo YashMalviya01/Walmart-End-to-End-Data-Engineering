@@ -1,6 +1,6 @@
 # Walmart End-to-End Data Engineering Pipeline
 
-Live Project Link - https://frontend-xt5wcy01c-wizard-s-hand.vercel.app/
+Live Project Link - https://frontend-wizard-s-hand.vercel.app/
 
 [![Live Pipeline](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/workflows/pipeline.yml/badge.svg)](https://github.com/YashMalviya01/Walmart-End-to-End-Data-Engineering/actions/workflows/pipeline.yml)
 
